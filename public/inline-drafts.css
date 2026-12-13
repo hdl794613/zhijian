@@ -1,0 +1,19 @@
+.editor-body .ai-inline-draft{position:relative;margin:24px 0;padding:17px 18px 6px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:11px;background:color-mix(in srgb,var(--accent-soft) 22%,var(--paper));outline:none;animation:draft-appear 180ms cubic-bezier(.22,1,.36,1)}
+.ai-draft-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;font:10px/1.4 var(--sans);letter-spacing:.02em;color:var(--accent);user-select:none}
+.ai-draft-actions{display:flex;gap:6px;flex:none}
+.ai-draft-actions button{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--muted);cursor:pointer}
+.ai-draft-actions [data-draft-accept]{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ai-draft-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ai-draft-actions button:disabled{cursor:wait;opacity:.45}
+.ai-draft-content{opacity:.48;filter:blur(.22px);pointer-events:none;user-select:text}
+.ai-draft-content>:first-child{margin-top:0}
+.editor-body .ai-draft-error{font:11px/1.6 var(--sans);color:#b25550;filter:none;margin:8px 0 12px}
+.ai-draft-source{opacity:.65}
+.note-title:disabled{opacity:1;-webkit-text-fill-color:var(--ink);cursor:default}
+.editor-pane:has(.note-title:disabled) .editor-toolbar{visibility:hidden}
+@keyframes draft-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){.ai-draft-actions button{transition:background-color 150ms ease,color 150ms ease}.ai-draft-actions button:hover{color:var(--accent);background:var(--accent-soft)}.ai-draft-actions [data-draft-discard]:hover{color:#b25550;background:color-mix(in srgb,#b25550 9%,var(--paper))}}
+@media(prefers-reduced-motion:reduce){.editor-body .ai-inline-draft{animation:none}.ai-draft-actions button{transition:none}}
+
+.is-editor-busy .editor-body{pointer-events:none}
+.is-editor-busy .editor-toolbar{opacity:.45}

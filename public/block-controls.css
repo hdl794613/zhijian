@@ -1,0 +1,57 @@
+.editor-body .block-control-selected:not(.note-image) {
+  outline: 2px solid var(--accent, #416d5e);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+.editor-body hr.block-control-selected { outline-offset: 9px; }
+.block-controls-toolbar {
+  position: fixed;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100vw - 20px);
+  min-height: 36px;
+  padding: 4px;
+  border: 1px solid var(--line-strong, #dce2d7);
+  border-radius: 10px;
+  background: var(--paper, #fffefa);
+  color: var(--text, #33433c);
+  box-shadow: 0 8px 24px rgb(25 47 36 / 13%), 0 2px 6px rgb(25 47 36 / 5%);
+  font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  white-space: nowrap;
+  animation: block-controls-in 140ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.block-controls-toolbar[hidden], .block-controls-toolbar [hidden] { display: none; }
+.block-controls-toolbar[data-keyboard="true"] { animation: none; }
+.block-controls-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 7px;
+  background: transparent;
+  color: inherit;
+  font: 600 11px var(--sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  cursor: pointer;
+}
+.block-controls-toolbar .block-controls-label { color: var(--muted, #8e9990); font-weight: 500; }
+.block-controls-divider { width: 1px; height: 16px; margin: 0 3px; background: var(--line-strong, #dce2d7); }
+.block-controls-toolbar .block-controls-delete { color: #b54d48; }
+.block-controls-toolbar button:focus-visible { outline: 2px solid var(--accent, #416d5e); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .block-controls-toolbar button { transition: color 120ms ease, background-color 120ms ease; }
+  .block-controls-toolbar button:hover { background: var(--accent-soft, #e5efe8); color: var(--accent, #416d5e); }
+  .block-controls-toolbar .block-controls-delete:hover { background: rgb(181 77 72 / 9%); color: #b54d48; }
+}
+@keyframes block-controls-in {
+  from { opacity: 0; transform: translateY(3px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block-controls-toolbar { animation: none; }
+  .block-controls-toolbar button { transition: none; }
+}

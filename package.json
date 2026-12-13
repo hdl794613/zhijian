@@ -1,0 +1,24 @@
+{
+  "name": "zhijian-notes",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test server.test.mjs agent.test.mjs server-ai.test.mjs ai-usage.test.mjs public/app-image.test.mjs public/tables.test.mjs",
+    "test:workspace": "node scripts/workspace-check.mjs",
+    "test:ui": "node scripts/ui-smoke.mjs && node scripts/ui-tables-usage.mjs",
+    "test:blocks": "node --test public/block-controls.test.mjs",
+    "test:all": "npm test && npm run test:ui && npm run test:blocks && npm run test:workspace",
+    "build:mac": "bash macos/build.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Local-first Markdown notes for macOS with inline AI drafts and a local agent API.",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

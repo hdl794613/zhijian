@@ -1,0 +1,33 @@
+# Local libraries, personal configuration and credentials
+data/
+.secrets/
+private/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.mobileprovision
+deepseek-key.json
+preferences.json
+ai-usage.jsonl
+ai-pricing.json
+.trash/
+note.md
+summary.md
+.summary-state.json
+*.sock
+# Tooling and build products
+.DS_Store
+.AppleDouble
+._*
+.build/
+dist/
+node_modules/
+*.app/
+*.dmg
+*.zip
+*.log
+*.xcuserstate
+playwright-report/
+test-results/

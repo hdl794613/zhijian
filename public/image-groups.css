@@ -1,0 +1,16 @@
+.editor-body .image-group{display:flex;gap:13px;align-items:stretch;max-width:100%;margin:27px 0;min-width:0}
+.editor-body .image-group[data-direction="column"]{flex-direction:column;align-items:center}
+.editor-body .image-group[data-direction="row"]>figure.note-image{flex:1 1 0;width:0!important;min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center}
+.editor-body .image-group[data-direction="column"]>figure.note-image{margin:0;max-width:100%}
+.editor-body .image-group img{display:block;max-width:100%;max-height:520px;object-fit:contain}
+.editor-body .image-group[data-direction="row"] img{width:100%;height:auto}
+.editor-body figure.note-image[data-merge-edge]{position:relative;outline:2px solid var(--accent);outline-offset:5px}
+.editor-body figure.note-image[data-merge-edge]::after{position:absolute;z-index:5;padding:5px 9px;border-radius:7px;background:var(--accent);color:white;font:600 11px var(--sans);box-shadow:0 5px 15px #142d2140;pointer-events:none}
+.editor-body figure.note-image[data-merge-edge="left"]::after{content:'并排 · 放左侧';top:50%;left:-6px;transform:translate(-100%,-50%)}
+.editor-body figure.note-image[data-merge-edge="right"]::after{content:'并排 · 放右侧';top:50%;right:-6px;transform:translate(100%,-50%)}
+.editor-body figure.note-image[data-merge-edge="top"]::after{content:'上下 · 放上方';top:-7px;left:50%;transform:translate(-50%,-100%)}
+.editor-body figure.note-image[data-merge-edge="bottom"]::after{content:'上下 · 放下方';bottom:-7px;left:50%;transform:translate(-50%,100%)}
+.editor-body figure.note-image.image-being-dragged{opacity:.45}
+.editor-body figure.note-image{user-select:none;-webkit-user-select:none;cursor:grab}
+.is-arranging-images .editor-body figure.note-image{cursor:grabbing}
+@media(max-width:640px){.editor-body .image-group[data-direction="row"]{gap:7px}.editor-body .image-group[data-direction="row"] figcaption{font-size:9px}}
